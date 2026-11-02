@@ -52,7 +52,9 @@
         {
           "microphonePermission": "말한 내용을 메모로 받아 적으려면 마이크가 필요해요.",
           "speechRecognitionPermission": "말한 내용을 글자로 바꾸려면 음성 인식이 필요해요.",
-          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox"]
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
         }
       ],
       "@bacons/apple-targets"
