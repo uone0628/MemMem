@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "멤멤",
+    "slug": "memem",
+    "scheme": "memem",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#f7f7f4",
+    "ios": {
+      "bundleIdentifier": "com.uone0628.memem",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.uone0628.memem",
+      "adaptiveIcon": {
+        "backgroundColor": "#262c3d",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/NanumPenScript-Regular.ttf",
+            "./assets/fonts/Pretendard-Regular.otf",
+            "./assets/fonts/Pretendard-Medium.otf",
+            "./assets/fonts/Pretendard-SemiBold.otf"
+          ]
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#f7f7f4"
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "말한 내용을 메모로 받아 적으려면 마이크가 필요해요.",
+          "speechRecognitionPermission": "말한 내용을 글자로 바꾸려면 음성 인식이 필요해요.",
+          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox"]
+        }
+      ],
+      "@bacons/apple-targets"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
