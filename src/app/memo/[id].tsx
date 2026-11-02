@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams, useNavigation } from 'expo-router';
+import { Redirect, router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AppState,
@@ -74,7 +74,7 @@ export default function MemoScreen() {
     return () => subscription.remove();
   }, [save]);
 
-  if (!memo) return null;
+  if (!memo) return <Redirect href="/" />;
 
   const minBody = lineHeight * 8;
   const lineCount = Math.ceil(Math.max(bodyHeight, minBody) / lineHeight) + 1;

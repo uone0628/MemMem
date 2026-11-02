@@ -11,6 +11,8 @@ npx expo run:ios
 
 `ios/`는 `app.json`과 `targets/`에서 생성되므로 커밋하지 않는다.
 
+Expo SDK 55를 쓴다. SDK 56 이상은 Xcode 26.4 이상이 필요해서, 개발 맥의 Xcode를 올린 뒤에 SDK를 올린다.
+
 ## 검증
 
 ```bash

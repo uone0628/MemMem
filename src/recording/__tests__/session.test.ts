@@ -122,6 +122,35 @@ describe('RecordingSession', () => {
     expect(done).toEqual([{ text: '네트워크 끊기기 전', errorCode: 'network' }]);
   });
 
+  it('falls back to server recognition when on-device recognition fails', () => {
+    const { session, done, engine } = setup();
+    const fallback = jest.fn().mockReturnValueOnce(true).mockReturnValue(false);
+    (engine as { fallback?: () => boolean }).fallback = fallback;
+    session.handleError('service-not-allowed');
+    session.handleEnd();
+    expect(engine.start).toHaveBeenCalledTimes(2);
+    expect(done).toEqual([]);
+    session.handleError('service-not-allowed');
+    expect(done).toEqual([{ text: '', errorCode: 'service-not-allowed' }]);
+  });
+
+  it('does not fall back on a permission error', () => {
+    const { session, done, engine } = setup();
+    const fallback = jest.fn().mockReturnValue(true);
+    (engine as { fallback?: () => boolean }).fallback = fallback;
+    session.handleError('not-allowed');
+    expect(fallback).not.toHaveBeenCalled();
+    expect(done).toEqual([{ text: '', errorCode: 'not-allowed' }]);
+  });
+
+  it('flush saves immediately when the app goes to the background', () => {
+    const { session, done, engine } = setup();
+    session.handleResult('백그라운드 전 내용', false);
+    session.flush();
+    expect(engine.abort).toHaveBeenCalled();
+    expect(done).toEqual([{ text: '백그라운드 전 내용', errorCode: null }]);
+  });
+
   it('finishes even if the recognizer never reports the end', () => {
     const { session, done } = setup();
     session.handleResult('메모', false);

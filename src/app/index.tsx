@@ -9,7 +9,7 @@ import { FilterChips } from '@/components/FilterChips';
 import { MicIcon, SearchIcon, SettingsIcon } from '@/components/Icons';
 import { MemoRow } from '@/components/MemoRow';
 import { HandText, Text } from '@/components/Text';
-import { deleteMemo, listMemos, type Memo } from '@/db/memos';
+import { deleteMemo, listMemos, newestMemoTime, type Memo } from '@/db/memos';
 import type { Category } from '@/lib/categories';
 import { ONBOARDED_KEY } from '@/lib/storageKeys';
 import { colors, fonts } from '@/theme';
@@ -23,11 +23,23 @@ export default function HomeScreen() {
   const [memos, setMemos] = useState<Memo[]>([]);
   const [hasAnyMemo, setHasAnyMemo] = useState(true);
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
+  const lastSeenMemo = useRef(0);
   const input = useRef<ComponentRef<typeof TextInput>>(null);
 
   const refresh = useCallback(() => {
-    setMemos(listMemos(query, category));
-    setHasAnyMemo(listMemos().length > 0);
+    const newest = newestMemoTime();
+    setHasAnyMemo(newest > 0);
+    // 방금 기록한 메모가 맨 위에 보이도록 걸려 있던 검색과 필터를 푼다.
+    if (lastSeenMemo.current > 0 && newest > lastSeenMemo.current) {
+      setSearching(false);
+      setQuery('');
+      setCategory(null);
+      Keyboard.dismiss();
+      setMemos(listMemos());
+    } else {
+      setMemos(listMemos(query, category));
+    }
+    lastSeenMemo.current = Math.max(lastSeenMemo.current, newest);
   }, [query, category]);
 
   useFocusEffect(refresh);

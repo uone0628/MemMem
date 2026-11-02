@@ -68,7 +68,7 @@ export function CategorySheet({
 }
 
 const styles = StyleSheet.create({
-  dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(20,22,30,0.35)' },
+  dim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(20,22,30,0.35)' },
   sheet: {
     position: 'absolute',
     left: 0,

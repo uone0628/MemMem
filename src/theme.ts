@@ -19,7 +19,7 @@ export const colors = {
 } as const;
 
 export const fonts = {
-  hand: 'NanumPen',
+  hand: 'NanumPen-Regular',
   regular: 'Pretendard-Regular',
   medium: 'Pretendard-Medium',
   semibold: 'Pretendard-SemiBold',

@@ -1,4 +1,6 @@
+import { useKeepAwake } from 'expo-keep-awake';
 import { router, useLocalSearchParams } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -23,6 +25,8 @@ function close() {
 }
 
 export default function RecordScreen() {
+  // 최대 3분까지 듣는 동안 화면이 자동으로 잠기면 기록이 끊긴다.
+  useKeepAwake();
   const insets = useSafeAreaInsets();
   // 앱 안 마이크 버튼만 source=app을 붙인다. 그 외 진입은 위젯 딥링크(memem://record)다.
   const params = useLocalSearchParams<{ source?: string }>();
@@ -50,6 +54,7 @@ export default function RecordScreen() {
   if (status === 'denied') {
     return (
       <View style={[styles.screen, { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 20 }]}>
+        <StatusBar style="light" />
         <View style={styles.deniedBody}>
           <HandText style={styles.state}>마이크가 꺼져 있어요</HandText>
           <Text style={styles.live}>설정에서 마이크 권한을 켜 주세요</Text>
@@ -68,6 +73,7 @@ export default function RecordScreen() {
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 20 }]}>
+      <StatusBar style="light" />
       <View style={styles.stateRow}>
         <Animated.View style={[styles.stateDot, dotStyle]} />
         <HandText style={styles.state}>듣고 있어요</HandText>

@@ -4,6 +4,7 @@ import ReanimatedSwipeable, { type SwipeableMethods } from 'react-native-gesture
 
 import type { Memo } from '@/db/memos';
 import { formatListTime } from '@/lib/format';
+import { previewBody } from '@/lib/organize';
 import { colors, fonts } from '@/theme';
 
 import { CategoryLabel } from './CategoryLabel';
@@ -19,6 +20,7 @@ interface Props {
 
 export function MemoRow({ memo, query, onPress, onDelete }: Props) {
   const swipeable = useRef<SwipeableMethods>(null);
+  const preview = previewBody(memo.title, memo.body);
 
   return (
     <ReanimatedSwipeable
@@ -46,8 +48,8 @@ export function MemoRow({ memo, query, onPress, onDelete }: Props) {
             <Text style={styles.time}>{formatListTime(memo.createdAt)}</Text>
           </View>
           <HighlightText style={styles.title} numberOfLines={1} text={memo.title || '제목 없음'} query={query} />
-          {memo.body !== memo.title && (
-            <HighlightText style={styles.body} numberOfLines={2} text={memo.body} query={query} />
+          {preview !== '' && (
+            <HighlightText style={styles.body} numberOfLines={2} text={preview} query={query} />
           )}
         </View>
       </Pressable>

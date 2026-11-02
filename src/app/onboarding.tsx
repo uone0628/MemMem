@@ -44,7 +44,7 @@ export default function OnboardingScreen() {
           <>
             <HandText style={styles.title}>마이크를{'\n'}쓰게 해 주세요</HandText>
             <Text style={styles.body}>
-              말한 내용을 글자로 바꾸려면 마이크와 음성 인식 권한이 필요해요. 녹음 파일은 남기지 않아요.
+              말한 내용을 글자로 바꾸려면 마이크와 음성 인식 권한이 필요해요. 녹음 파일은 남기지 않고, 기기 안에서 처리할 수 없을 때만 음성이 Apple 서버를 거쳐요.
             </Text>
             <View style={styles.micCircle}>
               <MicIcon size={44} color={colors.ink} filled={false} />

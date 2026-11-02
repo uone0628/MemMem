@@ -87,6 +87,11 @@ export function listMemos(query = '', category: Category | null = null): Memo[] 
   return db.getAllSync<Memo>(`SELECT * FROM memos ${clause} ORDER BY createdAt DESC`, params);
 }
 
+// 메모가 없으면 0
+export function newestMemoTime(): number {
+  return db.getFirstSync<{ newest: number | null }>('SELECT MAX(createdAt) AS newest FROM memos')?.newest ?? 0;
+}
+
 export function getMemo(id: string): Memo | null {
   return db.getFirstSync<Memo>('SELECT * FROM memos WHERE id = ?', id);
 }

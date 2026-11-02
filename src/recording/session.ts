@@ -7,6 +7,8 @@ export interface SpeechEngine {
   start(): void;
   stop(): void;
   abort(): void;
+  /** 기기 안 인식을 끄고 서버 인식으로 바꾼다. 바꿀 게 없으면 false. */
+  fallback?(): boolean;
 }
 
 export interface Transcript {
@@ -21,6 +23,8 @@ export interface SessionResult {
 
 // 이어서 듣기로 처리할 수 있는 오류. 7초가 지나기 전에 인식기가 먼저 끝내도 다시 시작한다.
 const SOFT_ERRORS = new Set(['no-speech', 'speech-timeout', 'aborted']);
+// 권한이나 전화 같은 외부 중단은 인식 방식을 바꿔도 해결되지 않는다.
+const NO_FALLBACK_ERRORS = new Set(['not-allowed', 'interrupted']);
 
 function join(a: string, b: string) {
   return a && b ? `${a} ${b}` : a || b;
@@ -43,6 +47,7 @@ export class RecordingSession {
   private finishTimer?: ReturnType<typeof setTimeout>;
   private lastStartAt = 0;
   private finishing = false;
+  private restartAfterEnd = false;
   private closed = false;
 
   constructor(
@@ -64,6 +69,13 @@ export class RecordingSession {
     this.clearTimers();
     this.engine.stop();
     this.finishTimer = setTimeout(() => this.close(null), FINISH_TIMEOUT_MS);
+  }
+
+  // 앱이 백그라운드로 가면 곧 멈추므로 인식기를 기다리지 않고 지금까지의 내용으로 바로 끝낸다.
+  flush() {
+    if (this.closed) return;
+    this.engine.abort();
+    this.close(null);
   }
 
   cancel() {
@@ -91,6 +103,11 @@ export class RecordingSession {
 
   handleError(code: string) {
     if (this.closed || SOFT_ERRORS.has(code)) return;
+    // 한국어 인식 모델이 기기에 없으면 기기 안 인식이 실패한다. 서버 인식으로 다시 시도한다.
+    if (!this.finishing && !NO_FALLBACK_ERRORS.has(code) && this.engine.fallback?.()) {
+      this.restartAfterEnd = true;
+      return;
+    }
     this.close(code);
   }
 
@@ -101,10 +118,11 @@ export class RecordingSession {
       return;
     }
     // 내가 끝내지 않았는데 인식기가 멈췄다(무음 감지, 서버 인식 1분 제한 등). 이어서 듣는다.
-    if (Date.now() - this.lastStartAt < MIN_RESTART_GAP_MS) {
+    if (!this.restartAfterEnd && Date.now() - this.lastStartAt < MIN_RESTART_GAP_MS) {
       this.close(null);
       return;
     }
+    this.restartAfterEnd = false;
     this.commitInterim();
     this.startEngine();
   }
