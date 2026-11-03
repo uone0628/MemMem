@@ -9,14 +9,14 @@
     "userInterfaceStyle": "light",
     "backgroundColor": "#f7f7f4",
     "ios": {
-      "bundleIdentifier": "com.uone0628.memem",
+      "bundleIdentifier": "com.warmhandongne.memmem",
       "supportsTablet": false,
       "config": {
         "usesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.uone0628.memem",
+      "package": "com.warmhandongne.memmem",
       "adaptiveIcon": {
         "backgroundColor": "#262c3d",
         "foregroundImage": "./assets/android-icon-foreground.png",

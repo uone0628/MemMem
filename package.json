@@ -30,6 +30,8 @@
     "@bacons/apple-targets": "^4.0.7",
     "@types/jest": "29.5.14",
     "@types/react": "~19.2.10",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~55.0.1",
     "jest": "~29.7.0",
     "jest-expo": "~55.0.22",
     "typescript": "~5.9.2"
@@ -39,7 +41,8 @@
     "ios": "expo run:ios",
     "android": "expo run:android",
     "test": "jest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "expo lint"
   },
   "private": true,
   "jest": {

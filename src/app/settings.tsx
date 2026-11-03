@@ -1,23 +1,12 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { NavBar } from '@/components/NavBar';
 import { HandText, Text } from '@/components/Text';
-import { PRIVACY_POLICY_URL } from '@/lib/config';
+import { CONTACT_EMAIL, PRIVACY_POLICY_URL, TERMS_URL } from '@/lib/config';
 import { colors } from '@/theme';
-
-function openPrivacyPolicy() {
-  if (PRIVACY_POLICY_URL) {
-    Linking.openURL(PRIVACY_POLICY_URL);
-    return;
-  }
-  Alert.alert(
-    '개인정보 처리방침',
-    '메모는 이 기기에만 저장되고 외부로 보내지 않아요. 녹음 파일은 남기지 않아요. 기기 안 음성 인식을 쓸 수 없을 때는 Apple 음성 인식 서버를 거칠 수 있어요.',
-  );
-}
 
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
@@ -30,7 +19,9 @@ export default function SettingsScreen() {
           <Row label="잠금 화면 위젯 추가 방법" onPress={() => router.push('/widget-guide')} />
         </View>
         <View style={styles.group}>
-          <Row label="개인정보 처리방침" onPress={openPrivacyPolicy} />
+          <Row label="개인정보 처리방침" onPress={() => Linking.openURL(PRIVACY_POLICY_URL)} />
+          <Row label="이용약관" onPress={() => Linking.openURL(TERMS_URL)} bordered />
+          <Row label="문의하기" onPress={() => Linking.openURL(`mailto:${CONTACT_EMAIL}`)} bordered />
           <View style={[styles.row, styles.rowBorder]}>
             <Text style={styles.label}>버전</Text>
             <Text style={styles.value}>{Constants.expoConfig?.version}</Text>
@@ -42,9 +33,9 @@ export default function SettingsScreen() {
   );
 }
 
-function Row({ label, onPress }: { label: string; onPress: () => void }) {
+function Row({ label, onPress, bordered = false }: { label: string; onPress: () => void; bordered?: boolean }) {
   return (
-    <Pressable style={styles.row} onPress={onPress} accessibilityRole="button">
+    <Pressable style={[styles.row, bordered && styles.rowBorder]} onPress={onPress} accessibilityRole="button">
       <Text style={styles.label}>{label}</Text>
       <Text style={styles.value}>›</Text>
     </Pressable>
