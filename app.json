@@ -13,7 +13,8 @@
       "supportsTablet": false,
       "config": {
         "usesNonExemptEncryption": false
-      }
+      },
+      "appleTeamId": "6JPU444S4H"
     },
     "android": {
       "package": "com.warmhandongne.memmem",
