@@ -15,7 +15,10 @@
         "usesNonExemptEncryption": false
       },
       "appleTeamId": "6JPU444S4H",
-      "buildNumber": "2"
+      "buildNumber": "3",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "멤멤은 사진 보관함을 사용하지 않아요. 앱에 포함된 기본 구성 요소가 사진 접근 기능을 갖고 있어 필요한 안내 문구예요."
+      }
     },
     "android": {
       "package": "com.warmhandongne.memmem",
@@ -26,7 +29,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 2
+      "versionCode": 3
     },
     "plugins": [
       "expo-router",
