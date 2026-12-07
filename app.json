@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "멤멤",
+    "slug": "memem",
+    "scheme": "memem",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#f7f7f4",
+    "ios": {
+      "bundleIdentifier": "com.warmhandongne.memmem",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "appleTeamId": "6JPU444S4H",
+      "buildNumber": "3",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "멤멤은 사진 보관함을 사용하지 않아요. 앱에 포함된 기본 구성 요소가 사진 접근 기능을 갖고 있어 필요한 안내 문구예요."
+      }
+    },
+    "android": {
+      "package": "com.warmhandongne.memmem",
+      "adaptiveIcon": {
+        "backgroundColor": "#262c3d",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 3
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/NanumPenScript-Regular.ttf",
+            "./assets/fonts/Pretendard-Regular.otf",
+            "./assets/fonts/Pretendard-Medium.otf",
+            "./assets/fonts/Pretendard-SemiBold.otf"
+          ]
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "backgroundColor": "#f7f7f4"
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "말한 내용을 메모로 받아 적으려면 마이크가 필요해요.",
+          "speechRecognitionPermission": "말한 내용을 글자로 바꾸려면 음성 인식이 필요해요. 기기 안에서 처리할 수 없을 때는 음성이 Apple 서버로 전송될 수 있어요.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      "@bacons/apple-targets",
+      "./plugins/withReleaseSigning"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
